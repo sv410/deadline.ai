@@ -23,7 +23,7 @@ export function Logo({ className = "" }: { className?: string }) {
           </svg>
         </div>
       </div>
-      <span className="font-bold text-xl text-white">DeadlineSync</span>
+      <span className="font-bold text-xl text-white">deadline.ai</span>
     </div>
   )
 }

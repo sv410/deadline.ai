@@ -12,6 +12,7 @@ import {
   Plus,
   Clock,
   Calendar,
+  Layers,
   Trash2,
   CheckCircle2,
   ArrowLeft,
@@ -26,6 +27,7 @@ import {
 export default function DashboardPage() {
   const router = useRouter()
   const { user, isAuthenticated, logout } = useAuth()
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const {
     deadlines,
     analytics,
@@ -154,7 +156,17 @@ export default function DashboardPage() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/">
-              <Logo />
+            <div className="flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden text-gray-400 hover:text-orange-500"
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            >
+              <Layers className="h-6 w-6" />
+            </Button>
+            <Logo />
+          </div>
             </Link>
             <nav className="hidden md:flex items-center gap-6">
               <Link

@@ -48,8 +48,8 @@ export async function createCalendarEvent(userId: string, eventData: CalendarEve
     }
 
     const event = {
-      summary: eventData.title,
-      description: eventData.description || "",
+      summary: `ALARM: ${eventData.title}`,
+      description: `${eventData.description || ""}\n\nYou have a deadline to finish the things!`,
       location: eventData.location,
       start: {
         dateTime: eventData.startTime.toISOString(),
@@ -65,6 +65,8 @@ export async function createCalendarEvent(userId: string, eventData: CalendarEve
           { method: "email", minutes: 24 * 60 }, // 1 day before
           { method: "notification", minutes: 60 }, // 1 hour before
           { method: "notification", minutes: 15 }, // 15 minutes before
+          { method: "notification", minutes: 5 }, // 5 minutes before (Immediate Alert)
+          { method: "notification", minutes: 0 }, // Exactly at start (Alarm effect)
         ],
       },
     }

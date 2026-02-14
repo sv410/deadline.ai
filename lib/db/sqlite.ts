@@ -26,6 +26,7 @@ export async function initializeDatabase() {
   const database = getDatabase();
 
   const run = promisify(database.run.bind(database));
+  const all = promisify(database.all.bind(database));
 
   try {
     // Users table
@@ -58,6 +59,13 @@ export async function initializeDatabase() {
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
       )
     `);
+
+    // Ensure failure_reason column exists
+    const columns: Array<{ name: string }> = await all(`PRAGMA table_info(deadlines)`);
+    const hasFailureReason = columns.some((c) => c.name === 'failure_reason');
+    if (!hasFailureReason) {
+      await run(`ALTER TABLE deadlines ADD COLUMN failure_reason TEXT`);
+    }
 
     // Time tracking table
     await run(`

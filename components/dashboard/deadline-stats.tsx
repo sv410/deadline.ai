@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Deadline } from "@/lib/types"
-import { CheckCircle2, Clock, AlertCircle, TrendingUp } from "lucide-react"
+import { CheckCircle2, Clock, AlertCircle, TrendingUp, Calendar as CalendarIcon } from "lucide-react"
 
 interface DeadlineStatsProps {
   deadlines: Deadline[]
@@ -10,6 +10,8 @@ interface DeadlineStatsProps {
 
 export function DeadlineStats({ deadlines }: DeadlineStatsProps) {
   const now = new Date()
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999)
 
   const completed = deadlines.filter((d) => d.status === "completed").length
   const overdue = deadlines.filter((d) => {
@@ -20,6 +22,11 @@ export function DeadlineStats({ deadlines }: DeadlineStatsProps) {
     const deadlineDate = new Date(d.deadline_date)
     return deadlineDate > now && d.status !== "completed"
   }).length
+  const today = deadlines.filter((d) => {
+    const deadlineDate = new Date(d.deadline_date)
+    return deadlineDate >= startOfToday && deadlineDate <= endOfToday
+  }).length
+  const missed = deadlines.filter((d) => d.status === "missed").length
   const total = deadlines.length
   const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0
 
@@ -44,7 +51,7 @@ export function DeadlineStats({ deadlines }: DeadlineStatsProps) {
   return (
     <div className="space-y-6">
       {/* Overview Stats */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Deadlines</CardTitle>
@@ -63,6 +70,16 @@ export function DeadlineStats({ deadlines }: DeadlineStatsProps) {
           <CardContent>
             <div className="text-2xl font-bold">{completed}</div>
             <p className="text-xs text-muted-foreground mt-1">{completionRate}% completion rate</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Today</CardTitle>
+            <CalendarIcon className="h-4 w-4 text-amber-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{today}</div>
           </CardContent>
         </Card>
 
@@ -142,6 +159,28 @@ export function DeadlineStats({ deadlines }: DeadlineStatsProps) {
           </CardContent>
         </Card>
       </div>
+
+      {/* Missed Reasons (if available) */}
+      {deadlines.some((d: any) => (d as any).failure_reason) && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Why Some Deadlines Were Missed</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {deadlines
+                .filter((d: any) => d.status === "missed" && (d as any).failure_reason)
+                .slice(0, 5)
+                .map((d: any) => (
+                  <div key={d.id} className="text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">{d.title}:</span> {(d as any).failure_reason}
+                  </div>
+                ))}
+              {missed > 5 && <p className="text-xs text-muted-foreground">And {missed - 5} more...</p>}
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }

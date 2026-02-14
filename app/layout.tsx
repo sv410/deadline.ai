@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-heading" })
 
 export const metadata: Metadata = {
-  title: "DeadlineSync - Never Miss Another Deadline",
+  title: "deadline.ai - Never Miss Another Deadline",
   description:
     "Smart deadline management for students and professionals. Track, prioritize, and complete tasks with intelligent insights and notifications.",
   generator: "v0.app",

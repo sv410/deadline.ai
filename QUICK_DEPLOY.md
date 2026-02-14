@@ -1,87 +1,26 @@
-# ⚡ QUICK START DEPLOYMENT (5 Minutes)
+# ⚡ QUICK START DEPLOYMENT (2 Minutes)
 
 ## What Changed
-✅ Removed all Supabase dependencies  
-✅ Simplified to backend-only architecture  
-✅ Ready for Railway + Vercel deployment  
+✅ Removed all backend dependencies  
+✅ Standalone frontend works without any backend  
+✅ Ready for instant Vercel deployment  
 
 ---
 
-## Step 1: Clean & Build (1 minute)
+## Deploy to Vercel (2 minutes)
 
-```powershell
-# Clear old files
-Remove-Item -Recurse -Force .next
-Remove-Item -Recurse -Force node_modules
-
-# Install dependencies
-pnpm install
-
-# Build
-pnpm build
-```
-
-**Expected Output:**
-```
-✓ Compiled successfully
-```
-
----
-
-## Step 2: Deploy Backend to Railway (1 minute)
-
-### Option A: Using Railway Dashboard
-1. Go to https://railway.app
-2. Click **"New Project"** → **"Deploy from GitHub"**
-3. Select your `deadlinemanager-tejas` repository
-4. Click **Deploy**
-5. Go to **Settings** → copy your **Railway URL**
-
-### Option B: Using Railway CLI
-```bash
-# Install Railway CLI globally
-npm install -g @railway/cli
-
-# Login
-railway login
-
-# Deploy from your project folder
-railway up
-```
-
-**Your Railway URL will look like:**
-```
-https://deadlinemanager-tejas.up.railway.app
-```
-
----
-
-## Step 3: Deploy Frontend to Vercel (2 minutes)
-
-### Option A: Using Vercel Dashboard (RECOMMENDED)
+### Using Vercel Dashboard (RECOMMENDED)
 1. Go to https://vercel.com/dashboard
 2. Click **"Add New"** → **"Project"**
 3. Click **"Import Git Repository"**
 4. Select your GitHub repo: `deadlinemanager-tejas`
-5. Click **Import**
-6. Under **"Environment Variables"**, add:
-   ```
-   NEXT_PUBLIC_BACKEND_URL = https://YOUR_RAILWAY_URL (from Step 2)
-   NEXT_PUBLIC_APP_URL = https://YOUR_VERCEL_URL (you'll get this after deploy)
-   ```
-7. Click **Deploy**
-8. Wait for deployment to complete (2-3 minutes)
-9. Copy your **Vercel URL** from the success page
+5. Click **Deploy** (No environment variables needed!)
+6. Wait for deployment to complete (2-3 minutes)
+7. Your app is live! 🎉
 
-### Option B: Using Vercel CLI
-```bash
-# Install Vercel CLI
-npm install -g vercel
-
-# Deploy
-vercel --prod
-
-# Follow the prompts
+**Your Vercel URL will look like:**
+```
+https://deadline-manager-XXXXX.vercel.app
 ```
 
 ---

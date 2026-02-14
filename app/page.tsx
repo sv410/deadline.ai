@@ -24,8 +24,10 @@ import {
   GraduationCap,
   Briefcase,
   Sparkles,
+  QrCode,
   CheckCircle2,
 } from "lucide-react"
+import { QRCodeSVG } from "qrcode.react"
 
 export default function LandingPage() {
   return (
@@ -92,7 +94,7 @@ export default function LandingPage() {
           <div className="max-w-5xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500/10 border border-orange-500/30 rounded-full text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700">
               <Sparkles className="h-4 w-4 text-orange-500" />
-              <span className="text-white">Now with Email & Calendar Integration</span>
+              <span className="text-white">deadline.ai - AI-Powered Deadlines & Alarms</span>
             </div>
 
             <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-bold mb-8 text-balance animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 leading-[1.1] text-white">
@@ -223,7 +225,7 @@ export default function LandingPage() {
               Perfect for Students & Professionals
             </h2>
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              Whether you're managing assignments or leading teams, DeadlineSync adapts to your workflow
+              Whether you're managing assignments or leading teams, deadline.ai adapts to your workflow
             </p>
           </div>
 
@@ -299,8 +301,8 @@ export default function LandingPage() {
               },
               {
                 icon: Bell,
-                title: "Multi-Channel Notifications",
-                description: "Get alerts via email, push notifications, and Microsoft Teams",
+                title: "Smart Alarms",
+                description: "Get alerts via email, push notifications, and mobile alarms that say 'You have a deadline!'",
               },
               {
                 icon: BarChart3,
@@ -354,10 +356,10 @@ export default function LandingPage() {
 
           <div className="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {[
-              { icon: Mail, name: "Email Notifications", desc: "Gmail, Outlook & more" },
-              { icon: Calendar, name: "Calendar Sync", desc: "Google & Outlook Calendar" },
-              { icon: Video, name: "Microsoft Teams", desc: "Direct channel notifications" },
-              { icon: Smartphone, name: "Mobile Apps", desc: "iOS & Android push alerts" },
+              { icon: Mail, name: "Email Alarms", desc: "Gmail, Outlook & more" },
+              { icon: Calendar, name: "Calendar Alarms", desc: "Google & Outlook Calendar" },
+              { icon: Video, name: "Mobile Alarms", desc: "iOS & Android System Alarms" },
+              { icon: Smartphone, name: "Push Alerts", desc: "Real-time deadline reminders" },
             ].map((integration, i) => (
               <div
                 key={i}
@@ -370,6 +372,56 @@ export default function LandingPage() {
                 <p className="text-sm text-gray-400">{integration.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* QR Code Section */}
+      <section className="py-24 bg-zinc-950 border-t border-orange-500/10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto bg-zinc-900/50 backdrop-blur-xl border border-orange-500/20 rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center gap-12 shadow-2xl shadow-orange-500/10">
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-500/10 border border-orange-500/30 rounded-full text-sm font-medium text-orange-400 mb-6">
+                <QrCode className="h-4 w-4" />
+                Mobile Access
+              </div>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
+                Take deadline.ai <br />
+                <span className="text-orange-500">Everywhere</span>
+              </h2>
+              <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+                Scan this QR code to access your deadlines and alarms directly on your iOS or Android device. Never miss a beat, even on the go.
+              </p>
+              <div className="flex flex-wrap justify-center md:justify-start gap-4">
+                <div className="px-6 py-3 bg-white/5 rounded-2xl border border-white/10 flex items-center gap-3">
+                  <Smartphone className="h-5 w-5 text-orange-500" />
+                  <span className="text-white font-medium">iOS App</span>
+                </div>
+                <div className="px-6 py-3 bg-white/5 rounded-2xl border border-white/10 flex items-center gap-3">
+                  <Globe className="h-5 w-5 text-blue-500" />
+                  <span className="text-white font-medium">Android App</span>
+                </div>
+              </div>
+            </div>
+            <div className="relative group">
+              <div className="absolute -inset-4 bg-gradient-to-tr from-orange-500 to-amber-500 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
+              <div className="relative p-6 bg-white rounded-3xl shadow-2xl">
+                <QRCodeSVG 
+                  value="https://deadline.ai" 
+                  size={200}
+                  level="H"
+                  includeMargin={true}
+                  imageSettings={{
+                    src: "/icon.svg",
+                    x: undefined,
+                    y: undefined,
+                    height: 40,
+                    width: 40,
+                    excavate: true,
+                  }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -430,7 +482,7 @@ export default function LandingPage() {
             </div>
             <h2 className="font-heading text-4xl md:text-6xl font-bold mb-5 text-white">Loved by Thousands</h2>
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              See what students and professionals are saying about DeadlineSync
+              See what students and professionals are saying about deadline.ai
             </p>
           </div>
 
@@ -440,14 +492,14 @@ export default function LandingPage() {
                 name: "Sarah Chen",
                 role: "Computer Science Student",
                 content:
-                  "DeadlineSync helped me manage 5 courses and never miss a single assignment. The calendar integration is a game-changer!",
+                  "deadline.ai helped me manage 5 courses and never miss a single assignment. The calendar integration is a game-changer!",
                 rating: 5,
               },
               {
                 name: "Michael Rodriguez",
                 role: "Project Manager",
                 content:
-                  "Our team's productivity increased 40% since using DeadlineSync. The Teams integration keeps everyone aligned effortlessly.",
+                  "Our team's productivity increased 40% since using deadline.ai. The Teams integration keeps everyone aligned effortlessly.",
                 rating: 5,
               },
               {
@@ -491,7 +543,7 @@ export default function LandingPage() {
               <div className="inline-block px-4 py-1.5 bg-orange-500/10 border border-orange-500/30 rounded-full text-sm font-medium text-orange-400 mb-4">
                 Benefits
               </div>
-              <h2 className="font-heading text-4xl md:text-5xl font-bold mb-5 text-white">Why Choose DeadlineSync?</h2>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold mb-5 text-white">Why Choose deadline.ai?</h2>
               <p className="text-lg md:text-xl text-gray-400">Built for professionals who value their time</p>
             </div>
 
@@ -547,7 +599,7 @@ export default function LandingPage() {
               <h2 className="font-heading text-4xl md:text-5xl font-bold mb-5 text-white">
                 Have Questions? Contact Us
               </h2>
-              <p className="text-lg md:text-xl text-gray-400">We're here to help you make the most of DeadlineSync</p>
+              <p className="text-lg md:text-xl text-gray-400">We're here to help you make the most of deadline.ai</p>
             </div>
 
             <div className="bg-zinc-900 border border-orange-500/20 p-8 md:p-12 rounded-3xl shadow-xl shadow-orange-500/10">
@@ -585,7 +637,7 @@ export default function LandingPage() {
                 Ready to Never Miss Another Deadline?
               </h2>
               <p className="text-xl mb-10 text-balance leading-relaxed text-black/80">
-                Join thousands of students and professionals who stay on track with DeadlineSync
+                Join thousands of students and professionals who stay on track with deadline.ai
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
@@ -635,7 +687,7 @@ export default function LandingPage() {
                 Contact
               </Link>
             </div>
-            <p className="text-sm text-gray-400">© 2025 DeadlineSync. All rights reserved.</p>
+            <p className="text-sm text-gray-400">© 2025 deadline.ai. All rights reserved.</p>
           </div>
         </div>
       </footer>

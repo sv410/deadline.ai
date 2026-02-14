@@ -27,7 +27,7 @@ export async function sendDeadlineReminder(notification: DeadlineNotification) {
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%); padding: 20px; border-radius: 10px; color: white; text-align: center;">
-          <h1 style="margin: 0;">DeadlineSync Reminder</h1>
+          <h1 style="margin: 0;">deadline.ai Reminder</h1>
         </div>
         
         <div style="padding: 20px; background: #f9fafb;">
@@ -35,6 +35,9 @@ export async function sendDeadlineReminder(notification: DeadlineNotification) {
           
           <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #f97316; margin: 20px 0;">
             <h3 style="margin: 0 0 10px 0; color: #1f2937;">${notification.deadlineTitle}</h3>
+            <p style="margin: 10px 0; color: #6b7280; font-size: 16px; font-weight: bold;">
+              ALARM: You have a deadline to finish the things!
+            </p>
             <p style="margin: 10px 0; color: #6b7280;">
               <strong>Due Date:</strong> ${notification.dueDate.toLocaleDateString()} at ${notification.dueDate.toLocaleTimeString()}
             </p>
@@ -55,7 +58,7 @@ export async function sendDeadlineReminder(notification: DeadlineNotification) {
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
           
           <p style="font-size: 12px; color: #9ca3af; text-align: center;">
-            This is an automated reminder from DeadlineSync. Don't miss your deadlines!
+            This is an automated reminder from deadline.ai. Don't miss your deadlines!
           </p>
         </div>
       </div>
@@ -64,9 +67,9 @@ export async function sendDeadlineReminder(notification: DeadlineNotification) {
     const result = await transporter.sendMail({
       from: process.env.GMAIL_APP_EMAIL,
       to: notification.email,
-      subject: `DeadlineSync: "${notification.deadlineTitle}" due in ${daysUntil} days`,
+      subject: `deadline.ai: "${notification.deadlineTitle}" due in ${daysUntil} days`,
       html: htmlContent,
-      text: `Reminder: ${notification.deadlineTitle} is due on ${notification.dueDate.toLocaleDateString()} (${daysUntil} days remaining)`,
+      text: `ALARM: You have a deadline to finish the things! ${notification.deadlineTitle} is due on ${notification.dueDate.toLocaleDateString()} (${daysUntil} days remaining)`,
     })
 
     // Log notification to database
