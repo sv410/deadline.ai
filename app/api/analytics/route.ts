@@ -71,8 +71,3 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: "Failed to update analytics" }, { status: 500 })
   }
 }
-  } catch (error) {
-    console.error("Analytics PUT error:", error)
-    return NextResponse.json({ error: "Failed to update analytics" }, { status: 500 })
-  }
-}
